@@ -1,8 +1,6 @@
 import random
 import time
 import matplotlib.pyplot as plt
-
-
 def insertion_sort(arr):
     comparisons = 0
     shifts = 0
@@ -23,8 +21,6 @@ def insertion_sort(arr):
         arr[j + 1] = key
 
     return comparisons, shifts
-
-
 def merge_sort(arr):
     if len(arr) <= 1:
         return arr
@@ -47,8 +43,6 @@ def merge_sort(arr):
     result.extend(left[i:])
     result.extend(right[j:])
     return result
-
-
 sizes = [100, 500, 1000, 2000, 3000, 4000, 5000]
 cases = ["Sorted", "Reverse", "Random"]
 results = {case: [] for case in cases}
@@ -73,9 +67,6 @@ for n in sizes:
 
         results[case].append(elapsed)
         print(f"{n:<6} {case:<10} {elapsed:<10.6f} {comparisons:<14} {shifts}")
-
-
-# Compare Insertion Sort with Merge Sort on random data
 print("\nMERGE SORT COMPARISON (random data)")
 print("SIZE   INSERTION(s)   MERGE(s)")
 
@@ -91,13 +82,8 @@ for n in sizes:
     merge_time = time.perf_counter() - start
 
     print(f"{n:<6} {insertion_time:<14.6f} {merge_time:.6f}")
-
-
-# Plot measured running times
 for case in cases:
     plt.plot(sizes, results[case], marker="o", label=case)
-
-# Reference growth curves, scaled to the measured random-case time
 linear = [n for n in sizes]
 quadratic = [n * n for n in sizes]
 scale_linear = results["Random"][-1] / linear[-1]
